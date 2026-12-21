@@ -1,0 +1,17 @@
+{
+  "name": "صانع البطاقات الفرعوني - أحمد TV",
+  "short_name": "بطاقات أحمد",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a0b01",
+  "theme_color": "#e07b00",
+  "icons": [
+    {
+      "src": "https://ahmed-tv.github.io/NFC/ahmed-tv-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

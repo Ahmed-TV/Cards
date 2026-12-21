@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#e07b00"><title>صانع البطاقات الفرعوني - أحمد TV</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma;background:linear-gradient(#2a1402,#5a2d05,#2a1402);color:#ffd76a;text-align:center}
+.h{font-size:22px;letter-spacing:4px;color:#ffb52e;background:#1d0d01;padding:6px;white-space:nowrap;overflow:hidden}
+header{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px}header img{width:84px;height:84px;border-radius:50%;border:4px solid #ffb52e;object-fit:cover;z-index:9}
+h1{margin:0;font-size:29px}header p{margin:4px;color:#ffbe4a}
+#card{position:relative;width:min(94vw,560px);aspect-ratio:4/3;margin:8px auto;border-radius:18px;overflow:hidden;background:#6b3410;touch-action:none}
+#frame{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:18px}
+#corner{display:none;position:absolute;inset:0;pointer-events:none;z-index:4;font-size:30px}#corner span{position:absolute}
+#corner span:nth-child(1){top:4px;right:8px}#corner span:nth-child(2){top:4px;left:8px}#corner span:nth-child(3){bottom:4px;right:8px}#corner span:nth-child(4){bottom:4px;left:8px}
+#logoCard{position:absolute;bottom:10px;left:10px;width:64px;height:64px;border-radius:50%;border:3px solid #ffb52e;object-fit:cover;z-index:20}
+#cname{position:absolute;top:21%;width:100%;font-size:38px;line-height:1.2;font-weight:bold;z-index:2;padding:0 40px;max-height:24%;overflow:hidden;word-break:break-word}
+#cmsg{position:absolute;top:39%;width:100%;font-size:17px;line-height:1.25;color:#ffcf7a;z-index:2;padding:0 40px;max-height:50%;overflow:hidden;word-break:break-word}
+.stk{position:absolute;font-size:46px;z-index:10;touch-action:none;user-select:none;line-height:1}
+input{width:min(94vw,560px);padding:13px;margin:5px auto;display:block;font-size:20px;border-radius:14px;border:3px solid #ffb52e;background:#3b1d05;color:#ffd76a;text-align:center}
+.btn{background:linear-gradient(#ffb52e,#e07b00);color:#3b1d05;border:3px solid #ffd76a;border-radius:16px;padding:12px 18px;font-size:19px;font-weight:bold;margin:5px}
+.btn.on{background:linear-gradient(#ff5f2e,#c22e00);color:#ffd76a}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:min(96vw,560px);margin:8px auto}
+.cell{aspect-ratio:1;border-radius:12px;background:#3b1d05;border:2px solid #a86400;display:flex;align-items:center;justify-content:center;font-size:34px;position:relative;overflow:hidden}
+.cell small{position:absolute;bottom:1px;right:4px;font-size:11px;color:#ffbe4a}.cell.sel{border-color:#ffd76a;box-shadow:0 0 0 3px #ff5f2e}
+.fr{width:82%;height:82%;border-radius:10px;background:#6b3410}.col{width:52px;height:52px;border-radius:50%;border:3px solid #ffd76a;margin:4px}
+
+body{background:radial-gradient(ellipse at 50% -10%,#6b3410,#1a0b01 60%) fixed}
+header,.panel{width:min(96vw,580px);margin:12px auto;background:linear-gradient(180deg,#2e1703,#1d0d01);border:3px solid #b8860b;border-radius:28px;box-shadow:inset 0 0 0 2px #6b3410,0 10px 24px #000a;padding:16px 10px}
+.pill{box-shadow:inset 0 2px 0 #ffd76a88,0 6px 14px #000a}
+#card{box-shadow:0 14px 30px #000c,inset 0 0 60px #7a4a0088}
+input{box-shadow:inset 0 3px 8px #000}
+.cell{transition:transform .08s}.cell:active{transform:scale(.96)}
+.fr{position:relative}
+
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(96vw,560px);margin:16px auto}
+.actions .btn{width:calc(50% - 7px);margin:0;padding:18px 6px;font-size:20px;border-radius:20px;background:linear-gradient(180deg,#ffe29a,#ffb52e 40%,#e07b00 75%,#9a4d00);border:3px solid #fff0b3;outline:3px solid #6b3410;box-shadow:0 8px 0 #5a2d05,0 16px 26px #000d,inset 0 3px 0 #ffffffcc}
+.actions .btn.on{background:linear-gradient(180deg,#ffb199,#ff5f2e 45%,#c22e00 80%,#7a1a00);color:#fff2cc}
+
+.tabs3,.pair{display:flex;justify-content:center;gap:10px;width:min(96vw,560px);margin:12px auto}
+.tabs3 .btn{width:calc(33.33% - 8px);margin:0;padding:18px 4px;font-size:19px}
+.pair .btn{width:calc(50% - 6px);margin:0;padding:18px 6px;font-size:20px}
+.tabs3 .btn,.pair .btn{border-radius:20px;background:linear-gradient(180deg,#ffe29a,#ffb52e 40%,#e07b00 75%,#9a4d00);border:3px solid #fff0b3;outline:3px solid #6b3410;box-shadow:0 8px 0 #5a2d05,0 16px 26px #000d,inset 0 3px 0 #ffffffcc}
+.tabs3 .btn.on{background:linear-gradient(180deg,#ffb199,#ff5f2e 45%,#c22e00 80%,#7a1a00);color:#fff2cc}
+</style></head><body>
+<div class="h">𓂀 𓋹 𓆣 𓅓 𓇋 𓏏 𓊵 𓍿 𓆑 𓂋 𓈖 𓏙 𓊹 𓇯 𓆖 𓅃 𓃭 𓆗 𓇾 𓉐 𓊽 ☥ 𓂀 𓋹</div>
+<header><img alt="" src="https://ahmed-tv.github.io/NFC/ahmed-tv-logo.jpg" onerror="this.onerror=null;this.src='https://ahmed-tv.github.io/Lawwen/logo.png'"><div><h1>☥ صانع البطاقات الفرعوني 𓂀</h1><p>اعمل بطاقتك بنفسك مع أحمد TV</p></div></header>
+<div id="card"><div id="rowT" style="position:absolute;top:5%;right:50px;left:50px;display:flex;justify-content:space-between;font-size:16px;z-index:6;pointer-events:none"><span>☥</span><span>👁️</span><span>▲</span><span>☀️</span><span>★</span><span>✿</span><span>⚡</span><span>◆</span><span>☥</span><span>👁️</span></div><div id="rowB" style="position:absolute;bottom:4%;right:50px;left:50px;display:flex;justify-content:space-between;font-size:16px;z-index:6;pointer-events:none"><span>👁️</span><span>☥</span><span>◆</span><span>⚡</span><span>✿</span><span>★</span><span>☀️</span><span>▲</span><span>👁️</span><span>☥</span></div><div id="cname">اسمك هنا</div><div id="cmsg">اكتب رسالتك الحلوة</div><div id="frame"></div><div id="corner"><span></span><span></span><span></span><span></span></div><img id="logoCard" alt="" src="https://ahmed-tv.github.io/NFC/ahmed-tv-logo.jpg" onerror="this.onerror=null;this.src='https://ahmed-tv.github.io/Lawwen/logo.png'"></div>
+<input id="name" maxlength="24" placeholder="✏️ اكتب اسمك يا بطل"><input id="msg" maxlength="140" placeholder="💌 اكتب رسالتك">
+<div class="h">𓆣 𓂀 𓋹 𓅃 𓇯 𓊹 𓏙 𓈖 𓂋 𓆑 𓍿 𓊵 𓏏 𓇋 𓅓 ☥ 𓆣 𓂀</div>
+
+<div id="grid"></div><div id="pager" style="display:none"></div><div class="tabs3"><button class="btn on" id="tF" onclick="tab('f')">🖼️ الإطارات</button><button class="btn" id="tS" onclick="tab('s')">⭐ الاستيكرات</button><button class="btn" id="tC" onclick="tab('c')">🎨 الألوان</button></div><div class="pair"><button class="btn" onclick="page--;draw()">▶ اللي قبله</button><button class="btn" onclick="page++;draw()">اللي بعده ◀</button></div><div class="pair"><button class="btn" onclick="saveCard()">💾 احفظ البطاقة</button><button class="btn" onclick="newCard()">🆕 بطاقة جديدة</button></div><div class="pair"><button class="btn" onclick="delStk()">🗑️ امسح آخر استيكر</button></div><span id="pageInfo"></span>
+<footer style="padding:10px;color:#ffbe4a">𓂀 أحمد عبدالعزيز - Ahmed TV ☥</footer>
+<div class="h">𓋹 𓆣 𓂀 ☥ 𓅓 𓇋 𓏏 𓊵 𓍿 𓆑 𓂋 𓈖 𓏙 𓊹 𓇯 𓆖 𓅃 𓃭</div>
+<script>
+const $=i=>document.getElementById(i);
+const snd={w:new Audio('ahla.mp3'),s:new Audio('sah.mp3'),g:new Audio('ghalat.mp3')};
+Object.values(snd).forEach(a=>a.preload='auto');let welcomed=false;
+addEventListener('pointerdown',()=>{if(!welcomed){welcomed=true;snd.w.play().catch(()=>{})}});
+const SYM=['𓂀','☥','𓆣','𓋹','𓅓','𓇋','𓏏','𓊵','𓍿','𓆑','𓂋','𓈖','𓏙','𓊹','𓇯','𓆖','𓅃','𓃭','𓆗','𓇾','𓉐','𓊽','🏺','🐪','🦅'];
+const COLS=['#ffb52e','#ff5f2e','#ffd76a','#e07b00','#c22e00','#1e6f6a','#2456a6','#7a2ea0','#2e8b3a','#d6336c','#8a5a00','#00a3a3'];
+const STY=['solid','double','dashed','dotted','groove','ridge','inset','outset'];
+const rnd=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function frameCSS(i){let c1=COLS[Math.floor(rnd(i)*12)],c2=COLS[Math.floor(rnd(i+99)*12)],w=6+Math.floor(rnd(i+7)*14),st=STY[Math.floor(rnd(i+13)*8)];
+return{border:w+'px '+st+' '+c1,boxShadow:'inset 0 0 0 '+(3+Math.floor(rnd(i+3)*8))+'px '+c2,sym:SYM[Math.floor(rnd(i+21)*SYM.length)],c1,c2,w,st}}
+let curFrame=1,bg='#6b3410',mode='f',page=0;const PER=24,TOTAL=1200;
+function applyFrame(i){curFrame=i;let f=frameCSS(i);$('frame').style.border=f.border;$('frame').style.boxShadow=f.boxShadow;
+let sets=[['👁️𓂀','☥𓋹','▲𓊵','☀️𓇯','★𓇼'],['𓆣🪲','𓅃🦅','𓇋🌴','𓏏☥','𓊵▲'],['𓍿✿','𓆑◆','𓂋≈','𓈖💧','𓏙★'],['𓊹☀️','𓇯🌙','𓆖✦','𓃭🦁','𓆗🐍'],['𓇾🌿','𓉐🏛️','𓊽☥','𓂀👁️','𓋹★'],['𓅓🦉','𓆣🪲','𓇋✿','𓏏▲','𓊵☀️']];
+let rr=sets[(i-1)%sets.length].concat(sets[(i-1)%sets.length]);
+$('rowT').innerHTML=rr.map(s=>'<span>'+s+'</span>').join('');
+$('rowB').innerHTML=rr.slice().reverse().map(s=>'<span>'+s+'</span>').join('');drawSel()}
+const EMO=[...'🦁🐯🐵🐶🐱🐰🦊🐼🐨🐸🐷🐮🦄🐴🦓🦒🐘🦛🦏🐊🐢🦎🐍🦖🦕🐙🦑🦀🐠🐟🐬🦈🐳🦋🐝🐞🌸🌺🌻🌹🌷🌴🌲🍎🍐🍊🍋🍉🍇🍓🍒🍑🥭🍍🥥🥕🌽🍦🍩🍪🍭🍬🎂🎈🎁🎀👑💎⭐🌟☀️🌈⚽🏀🎾🎸🎺🥁🚗🚀✈️🚂⛵🏰🎡🎠🧸🪁🏺🐪🦅🦉🦩🦜🐿️🦔🐾🍄🌵🪷'];
+const stk=i=>EMO[(i-1)%EMO.length];
+function tab(m){mode=m;page=0;['F','S','C'].forEach(x=>$('t'+x).classList.remove('on'));$('t'+m.toUpperCase()).classList.add('on');draw()}
+function draw(){let g=$('grid');g.innerHTML='';$('pager').style.display=mode=='c'?'none':'block';
+if(mode=='c'){['#6b3410','#3b1d05','#7a1f00','#123a5a','#0f4d4a','#4a145a','#14532d','#7a1030','#8a5a00','#222266','#5a2d05','#941c1c'].forEach(c=>{let b=document.createElement('button');b.className='col';b.style.background=c;b.onclick=()=>{bg=c;$('card').style.background=c};g.appendChild(b)});return}
+let max=Math.ceil(TOTAL/PER);page=Math.max(0,Math.min(page,max-1));$('pageInfo').textContent='صفحة '+(page+1)+' من '+max;
+for(let k=0;k<PER;k++){let i=page*PER+k+1,d=document.createElement('div');d.className='cell';d.dataset.i=i;
+if(mode=='f'){let f=frameCSS(i);d.innerHTML='<div class="fr" style="border:'+f.border+';box-shadow:'+f.boxShadow+'"></div><small>'+i+'</small>';d.onclick=()=>applyFrame(i)}
+else{d.innerHTML=stk(i)+'<small>'+i+'</small>';d.onclick=()=>addStk(stk(i))}g.appendChild(d)}drawSel()}
+function drawSel(){document.querySelectorAll('.cell').forEach(d=>d.classList.toggle('sel',mode=='f'&&+d.dataset.i===curFrame))}
+let z=10;function addStk(e){let s=document.createElement('div');s.className='stk';s.textContent=e;
+s.style.left=(35+Math.random()*30)+'%';s.style.top=(55+Math.random()*25)+'%';s.style.zIndex=++z;$('card').appendChild(s);drag(s)}
+function drag(s){s.addEventListener('pointerdown',ev=>{ev.preventDefault();s.setPointerCapture(ev.pointerId);s.style.zIndex=++z;
+let c=$('card').getBoundingClientRect(),r=s.getBoundingClientRect(),ox=ev.clientX-r.left,oy=ev.clientY-r.top;
+let mv=e=>{let x=(e.clientX-c.left-ox)/c.width*100,y=(e.clientY-c.top-oy)/c.height*100;
+s.style.left=Math.max(0,Math.min(100-s.offsetWidth/c.width*100,x))+'%';
+s.style.top=Math.max(0,Math.min(100-s.offsetHeight/c.height*100,y))+'%'};
+let up=()=>{s.removeEventListener('pointermove',mv);s.removeEventListener('pointerup',up)};
+s.addEventListener('pointermove',mv);s.addEventListener('pointerup',up)})}
+function delStk(){let a=document.querySelectorAll('.stk');if(a.length)a[a.length-1].remove()}
+$('name').oninput=e=>$('cname').textContent=e.target.value||'اسمك هنا';
+$('msg').oninput=e=>$('cmsg').textContent=e.target.value||'اكتب رسالتك الحلوة';
+function newCard(){$('name').value=$('msg').value='';$('cname').textContent='اسمك هنا';$('cmsg').textContent='اكتب رسالتك الحلوة';document.querySelectorAll('.stk').forEach(s=>s.remove())}
+function saveCard(){if(!$('name').value.trim()){snd.g.currentTime=0;snd.g.play().catch(()=>{});alert('اكتب اسمك الأول يا بطل ✏️');return}
+let cv=document.createElement('canvas');cv.width=1200;cv.height=900;let x=cv.getContext('2d');
+x.fillStyle=bg;x.fillRect(0,0,1200,900);let f=frameCSS(curFrame);
+x.strokeStyle=f.c1;x.lineWidth=f.w*2.2;x.setLineDash(f.st=='dashed'?[30,18]:f.st=='dotted'?[2,22]:[]);x.strokeRect(24,24,1152,852);
+x.setLineDash([]);x.strokeStyle=f.c2;x.lineWidth=8;x.strokeRect(58,58,1084,784);
+x.font='64px Tahoma';x.fillStyle=f.c1;[[70,95],[1060,95],[70,850],[1060,850]].forEach(p=>x.fillText(f.sym,p[0],p[1]));
+x.textAlign='center';x.fillStyle='#ffd76a';x.font='bold 92px Tahoma';x.fillText($('name').value,600,270);
+x.font='52px Tahoma';x.fillStyle='#ffcf7a';x.fillText($('msg').value,600,400);
+let c=$('card').getBoundingClientRect();x.font='96px Tahoma';x.textAlign='left';
+document.querySelectorAll('.stk').forEach(s=>{let r=s.getBoundingClientRect();x.fillText(s.textContent,(r.left-c.left)/c.width*1200,(r.top-c.top)/c.height*900+86)});
+let img=new Image();img.crossOrigin='anonymous';
+img.onload=()=>{x.save();x.beginPath();x.arc(130,770,72,0,7);x.clip();x.drawImage(img,58,698,144,144);x.restore();dl(cv)};
+img.onerror=()=>dl(cv);img.src='https://ahmed-tv.github.io/NFC/ahmed-tv-logo.jpg'}
+function dl(cv){let a=document.createElement('a');a.download='بطاقتي-الفرعونية.png';a.href=cv.toDataURL('image/png');a.click();snd.s.currentTime=0;snd.s.play().catch(()=>{})}
+applyFrame(1);draw();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
