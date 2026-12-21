@@ -38,8 +38,8 @@ input{box-shadow:inset 0 3px 8px #000}
 .tabs3 .btn.on{background:linear-gradient(180deg,#ffb199,#ff5f2e 45%,#c22e00 80%,#7a1a00);color:#fff2cc}
 </style></head><body>
 <div class="h">𓂀 𓋹 𓆣 𓅓 𓇋 𓏏 𓊵 𓍿 𓆑 𓂋 𓈖 𓏙 𓊹 𓇯 𓆖 𓅃 𓃭 𓆗 𓇾 𓉐 𓊽 ☥ 𓂀 𓋹</div>
-<header><img alt="" src="https://ahmed-tv.github.io/NFC/ahmed-tv-logo.jpg" onerror="this.onerror=null;this.src='https://ahmed-tv.github.io/Lawwen/logo.png'"><div><h1>☥ صانع البطاقات الفرعوني 𓂀</h1><p>اعمل بطاقتك بنفسك مع أحمد TV</p></div></header>
-<div id="card"><div id="rowT" style="position:absolute;top:5%;right:50px;left:50px;display:flex;justify-content:space-between;font-size:16px;z-index:6;pointer-events:none"><span>☥</span><span>👁️</span><span>▲</span><span>☀️</span><span>★</span><span>✿</span><span>⚡</span><span>◆</span><span>☥</span><span>👁️</span></div><div id="rowB" style="position:absolute;bottom:4%;right:50px;left:50px;display:flex;justify-content:space-between;font-size:16px;z-index:6;pointer-events:none"><span>👁️</span><span>☥</span><span>◆</span><span>⚡</span><span>✿</span><span>★</span><span>☀️</span><span>▲</span><span>👁️</span><span>☥</span></div><div id="cname">اسمك هنا</div><div id="cmsg">اكتب رسالتك الحلوة</div><div id="frame"></div><div id="corner"><span></span><span></span><span></span><span></span></div><img id="logoCard" alt="" src="https://ahmed-tv.github.io/NFC/ahmed-tv-logo.jpg" onerror="this.onerror=null;this.src='https://ahmed-tv.github.io/Lawwen/logo.png'"></div>
+<header><img alt="" src="ahmed-tv-logo.png" onerror="this.onerror=null;this.src='ahmed-tv-logo.png'"><div><h1>☥ صانع البطاقات الفرعوني 𓂀</h1><p>اعمل بطاقتك بنفسك مع أحمد TV</p></div></header>
+<div id="card"><div id="rowT" style="position:absolute;top:5%;right:50px;left:50px;display:flex;justify-content:space-between;font-size:16px;z-index:6;pointer-events:none"><span>☥</span><span>👁️</span><span>▲</span><span>☀️</span><span>★</span><span>✿</span><span>⚡</span><span>◆</span><span>☥</span><span>👁️</span></div><div id="rowB" style="position:absolute;bottom:4%;right:50px;left:50px;display:flex;justify-content:space-between;font-size:16px;z-index:6;pointer-events:none"><span>👁️</span><span>☥</span><span>◆</span><span>⚡</span><span>✿</span><span>★</span><span>☀️</span><span>▲</span><span>👁️</span><span>☥</span></div><div id="cname">اسمك هنا</div><div id="cmsg">اكتب رسالتك الحلوة</div><div id="frame"></div><div id="corner"><span></span><span></span><span></span><span></span></div><img id="logoCard" alt="" src="ahmed-tv-logo.png" onerror="this.onerror=null;this.src='ahmed-tv-logo.png'"></div>
 <input id="name" maxlength="24" placeholder="✏️ اكتب اسمك يا بطل"><input id="msg" maxlength="140" placeholder="💌 اكتب رسالتك">
 <div class="h">𓆣 𓂀 𓋹 𓅃 𓇯 𓊹 𓏙 𓈖 𓂋 𓆑 𓍿 𓊵 𓏏 𓇋 𓅓 ☥ 𓆣 𓂀</div>
 
@@ -50,7 +50,12 @@ input{box-shadow:inset 0 3px 8px #000}
 const $=i=>document.getElementById(i);
 const snd={w:new Audio('ahla.mp3'),s:new Audio('sah.mp3'),g:new Audio('ghalat.mp3')};
 Object.values(snd).forEach(a=>a.preload='auto');let welcomed=false;
-addEventListener('pointerdown',()=>{if(!welcomed){welcomed=true;snd.w.play().catch(()=>{})}});
+snd.w.preload='auto';snd.w.load();
+function welcome(){if(welcomed)return;snd.w.currentTime=0;snd.w.play().then(()=>welcomed=true).catch(()=>{})}
+addEventListener('load',welcome);
+addEventListener('pointerdown',welcome,true);
+addEventListener('touchstart',welcome,true);
+addEventListener('click',welcome,true);
 const SYM=['𓂀','☥','𓆣','𓋹','𓅓','𓇋','𓏏','𓊵','𓍿','𓆑','𓂋','𓈖','𓏙','𓊹','𓇯','𓆖','𓅃','𓃭','𓆗','𓇾','𓉐','𓊽','🏺','🐪','🦅'];
 const COLS=['#ffb52e','#ff5f2e','#ffd76a','#e07b00','#c22e00','#1e6f6a','#2456a6','#7a2ea0','#2e8b3a','#d6336c','#8a5a00','#00a3a3'];
 const STY=['solid','double','dashed','dotted','groove','ridge','inset','outset'];
@@ -60,7 +65,7 @@ return{border:w+'px '+st+' '+c1,boxShadow:'inset 0 0 0 '+(3+Math.floor(rnd(i+3)*
 let curFrame=1,bg='#6b3410',mode='f',page=0;const PER=24,TOTAL=1200;
 function applyFrame(i){curFrame=i;let f=frameCSS(i);$('frame').style.border=f.border;$('frame').style.boxShadow=f.boxShadow;
 let sets=[['👁️𓂀','☥𓋹','▲𓊵','☀️𓇯','★𓇼'],['𓆣🪲','𓅃🦅','𓇋🌴','𓏏☥','𓊵▲'],['𓍿✿','𓆑◆','𓂋≈','𓈖💧','𓏙★'],['𓊹☀️','𓇯🌙','𓆖✦','𓃭🦁','𓆗🐍'],['𓇾🌿','𓉐🏛️','𓊽☥','𓂀👁️','𓋹★'],['𓅓🦉','𓆣🪲','𓇋✿','𓏏▲','𓊵☀️']];
-let rr=sets[(i-1)%sets.length].concat(sets[(i-1)%sets.length]);
+let rr=sets[(i-1)%sets.length].concat(sets[(i-1)%sets.length]);window.curSyms=rr;
 $('rowT').innerHTML=rr.map(s=>'<span>'+s+'</span>').join('');
 $('rowB').innerHTML=rr.slice().reverse().map(s=>'<span>'+s+'</span>').join('');drawSel()}
 const EMO=[...'🦁🐯🐵🐶🐱🐰🦊🐼🐨🐸🐷🐮🦄🐴🦓🦒🐘🦛🦏🐊🐢🦎🐍🦖🦕🐙🦑🦀🐠🐟🐬🦈🐳🦋🐝🐞🌸🌺🌻🌹🌷🌴🌲🍎🍐🍊🍋🍉🍇🍓🍒🍑🥭🍍🥥🥕🌽🍦🍩🍪🍭🍬🎂🎈🎁🎀👑💎⭐🌟☀️🌈⚽🏀🎾🎸🎺🥁🚗🚀✈️🚂⛵🏰🎡🎠🧸🪁🏺🐪🦅🦉🦩🦜🐿️🦔🐾🍄🌵🪷'];
@@ -92,13 +97,15 @@ x.fillStyle=bg;x.fillRect(0,0,1200,900);let f=frameCSS(curFrame);
 x.strokeStyle=f.c1;x.lineWidth=f.w*2.2;x.setLineDash(f.st=='dashed'?[30,18]:f.st=='dotted'?[2,22]:[]);x.strokeRect(24,24,1152,852);
 x.setLineDash([]);x.strokeStyle=f.c2;x.lineWidth=8;x.strokeRect(58,58,1084,784);
 x.font='64px Tahoma';x.fillStyle=f.c1;[[70,95],[1060,95],[70,850],[1060,850]].forEach(p=>x.fillText(f.sym,p[0],p[1]));
-x.textAlign='center';x.fillStyle='#ffd76a';x.font='bold 92px Tahoma';x.fillText($('name').value,600,270);
+x.textAlign='center';x.font='44px Tahoma';x.fillStyle='#ffd76a';
+(window.curSyms||[]).forEach((s,i,arr)=>{let px=120+i*(960/Math.max(arr.length-1,1));x.fillText(s,px,150);x.fillText(arr[arr.length-1-i],px,800)});
+x.fillStyle='#ffd76a';x.font='bold 92px Tahoma';x.fillText($('name').value,600,270);
 x.font='52px Tahoma';x.fillStyle='#ffcf7a';x.fillText($('msg').value,600,400);
 let c=$('card').getBoundingClientRect();x.font='96px Tahoma';x.textAlign='left';
 document.querySelectorAll('.stk').forEach(s=>{let r=s.getBoundingClientRect();x.fillText(s.textContent,(r.left-c.left)/c.width*1200,(r.top-c.top)/c.height*900+86)});
 let img=new Image();img.crossOrigin='anonymous';
 img.onload=()=>{x.save();x.beginPath();x.arc(130,770,72,0,7);x.clip();x.drawImage(img,58,698,144,144);x.restore();dl(cv)};
-img.onerror=()=>dl(cv);img.src='https://ahmed-tv.github.io/NFC/ahmed-tv-logo.jpg'}
+img.onerror=()=>dl(cv);img.src='ahmed-tv-logo.png'}
 function dl(cv){let a=document.createElement('a');a.download='بطاقتي-الفرعونية.png';a.href=cv.toDataURL('image/png');a.click();snd.s.currentTime=0;snd.s.play().catch(()=>{})}
 applyFrame(1);draw();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
